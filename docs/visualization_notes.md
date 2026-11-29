@@ -1,0 +1,18 @@
+Visualization and presentation assets
+Run
+From the repository root, after successful stage-3 analysis:
+python -m experiments.visualize_benchmark --analysis results/analysis --output results/visualization
+Dependencies: existing project dependencies numpy, pandas, matplotlib (Matplotlib >= 3.6); no API key or internet connection is needed. Tests use Pillow, a dependency of Matplotlib. Default DPI is 300. Plot labels are in English for portability in scientific presentations. SVG text remains editable and uses DejaVu Sans. Use PNG if the slide editor does not support SVG. The output directory must be new; on failure the temporary export is removed.
+Reading the plots
+- 01_final_quality: all individual runs, with complete-run median lines. Open X is incomplete; the fraction above each strategy is complete runs with a score / all started runs. Logarithmic vertical axis. Dashed horizontal lines are numerical reference methods, not matched-cost competitors.
+- 02_best_so_far: one trajectory per run, split by case and strategy. The red X is an unsuccessful attempt, plotted at the retained incumbent if one exists. Failed attempts never receive a fabricated objective. Dashed trajectory denotes an incomplete run.
+- 03_prefix_profiles: the closest verified ascending and descending Chebyshev-like candidates (by stage-3 relative distance), plus the lowest-J LLM candidate, chosen separately per case. Their IDs and selection metrics are in selected_profiles.csv. Numerical reference methods are included. The ratio R_k / R_k* is not a raw error; the maximum of each profile is its J.
+- 04_schedule_families: counts and medians per case. Labels depend on the stage-3 tolerance (0.5% in the main benchmark); this is not symbolic identification. No median is drawn for an absent family.
+- 05_feedback: numerator and denominator for improvements over parent and incumbent, pooled across cases and all started runs. Independent has no parent; N/A is not zero success. The improvement threshold is read from the analysis summary.
+- 06_token_cost: individual quality versus known token usage. A right arrow means true usage is unknown and the displayed usage is only a lower bound. Open X marks an incomplete run; strategy colors match the quality plot. No equal-cost claim or estimated missing token counts.
+- 07_runtime: total API-client runtime split into wait and non-wait components. Not end-to-end wall-clock time; the difference includes request processing and any other client overhead.
+- 08_trees_case_*: every run in the respective case. Actual parent links, not inferred from chronology; green marks the run's retained best candidate, red marks non-verified attempts. Scores are displayed with four significant digits; use CSV for precision. Root nodes have no parent.
+Output
+figures/: PNG and SVG for each figure. tables/: CSV and Markdown for each table. CSV preserves floating-point values; Markdown rounds to six significant digits. manifest.json: input hashes, generated file hashes, package versions, figure/table captions and limitations. README.md: asset index.
+
+The main quality comparison uses completed runs; incomplete runs are still plotted and represented in all-started tables. The figures are descriptive and the sample is small. A general-purpose tool-equipped LLM agent was not evaluated. Numerical baselines do not share the LLM computational budget. The qualitative reasoning examples are selected annotations, not exhaustive error detection.

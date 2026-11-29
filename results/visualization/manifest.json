@@ -1,0 +1,179 @@
+{
+  "format_version": 1,
+  "dpi": 300,
+  "analysis_sha256": {
+    "family_metrics.csv": "44cdbd6ce887f484fe0bc8e89d8ebfeae6d4ea9ca2148fdfd9cf927b3cdcb16c",
+    "hypothesis_metrics.csv": "547ee7344577c3a182fcb1546778c3e9a339e13bbf55a39c57a0e6799463d389",
+    "numerical_baselines.csv": "b1b4aec38a822e6b2f23ee5801113d1dd6b3459fb887de70ff2568b39e27fa06",
+    "numerical_prefix_profiles.csv": "8dcb6a9286d387db5448c17dc2454987eeb11215e6ce4866d3e81976cb8c41f4",
+    "prefix_profiles.csv": "de394e9f4e4aea87c7893ca3ade0b6f7b47684762aa51e15e1cbee9f79796403",
+    "reasoning_reviews.csv": "a13f1e04ee53bb57d282900a7bea6e2e03d9a79ed4317219544f8c28e2b3f68e",
+    "run_metrics.csv": "329a220253dfab1e9e095c8834f5c0e54a73082d8352547dda0a80a8fbd4e686",
+    "source_sha256.json": "8070de7dd5fc56041e63869b8dbe2bf882120dc448640bb8484e493b2560a135",
+    "strategy_metrics.csv": "dea14206faf8721bc26ded4be824daf308f69d45ff26aadf8cf207620b93ac5b",
+    "summary.json": "770089eb330b143f30a42a2d64b1c50530f8d17142e3a01082018b2ee6a9263b"
+  },
+  "figures": [
+    {
+      "id": "01_final_quality",
+      "png": "figures/01_final_quality.png",
+      "svg": "figures/01_final_quality.svg",
+      "caption": "All individual run outcomes; horizontal markers are complete-run medians; fractions give complete runs with a score / all started runs. Dashed baselines have different computational budgets."
+    },
+    {
+      "id": "02_best_so_far",
+      "png": "figures/02_best_so_far.png",
+      "svg": "figures/02_best_so_far.svg",
+      "caption": "Separate best-so-far trajectories for each run. Red crosses mark unsuccessful attempts at the retained incumbent, not new objective values."
+    },
+    {
+      "id": "03_prefix_profiles",
+      "png": "figures/03_prefix_profiles.png",
+      "svg": "figures/03_prefix_profiles.svg",
+      "caption": "Verified normalized prefix errors. Exemplars are selected by distance to Chebyshev or lowest J, not by visual appeal; IDs in legend and selected_profiles.csv."
+    },
+    {
+      "id": "04_schedule_families",
+      "png": "figures/04_schedule_families.png",
+      "svg": "figures/04_schedule_families.svg",
+      "caption": "Counts and within-family medians, separated by case; empty families have no median. Shape labels are heuristic."
+    },
+    {
+      "id": "05_feedback",
+      "png": "figures/05_feedback.png",
+      "svg": "figures/05_feedback.svg",
+      "caption": "Improvement fractions for all started runs; denominator counts comparable verified attempts. Independent search has no parent."
+    },
+    {
+      "id": "06_token_cost",
+      "png": "figures/06_token_cost.png",
+      "svg": "figures/06_token_cost.svg",
+      "caption": "Arrows indicate token lower bounds, not exact totals; circles complete, X incomplete. Token budgets were not equalized."
+    },
+    {
+      "id": "07_runtime",
+      "png": "figures/07_runtime.png",
+      "svg": "figures/07_runtime.svg",
+      "caption": "API-client runtime decomposed into rate-limit waits and remaining time, not end-to-end wall time."
+    },
+    {
+      "id": "08_trees_case_1",
+      "png": "figures/08_trees_case_1.png",
+      "svg": "figures/08_trees_case_1.svg",
+      "caption": "Actual parent_id edges for every run. Nodes are chronological; each root has no incoming edge; failed attempts have no J."
+    },
+    {
+      "id": "08_trees_case_2",
+      "png": "figures/08_trees_case_2.png",
+      "svg": "figures/08_trees_case_2.svg",
+      "caption": "Actual parent_id edges for every run. Nodes are chronological; each root has no incoming edge; failed attempts have no J."
+    }
+  ],
+  "tables": [
+    {
+      "id": "strategy_comparison",
+      "csv": "tables/strategy_comparison.csv",
+      "markdown": "tables/strategy_comparison.md",
+      "caption": "Complete runs only. Descriptive statistics, not evidence of superiority."
+    },
+    {
+      "id": "strategy_all_cohorts",
+      "csv": "tables/strategy_all_cohorts.csv",
+      "markdown": "tables/strategy_all_cohorts.md",
+      "caption": "All started, complete and full-verified-budget cohorts. Missing tokens are unknown."
+    },
+    {
+      "id": "individual_runs",
+      "csv": "tables/individual_runs.csv",
+      "markdown": "tables/individual_runs.md",
+      "caption": "Known token subtotal is a lower bound when total_tokens is missing."
+    },
+    {
+      "id": "numerical_comparison",
+      "csv": "tables/numerical_comparison.csv",
+      "markdown": "tables/numerical_comparison.md",
+      "caption": "Numerical baselines use different computational budgets; no equal-cost claim."
+    },
+    {
+      "id": "feedback",
+      "csv": "tables/feedback.csv",
+      "markdown": "tables/feedback.md",
+      "caption": "All started runs. Counts refer to comparable verified attempts; denominator zero means not applicable."
+    },
+    {
+      "id": "schedule_families",
+      "csv": "tables/schedule_families.csv",
+      "markdown": "tables/schedule_families.md",
+      "caption": "Shape classification is approximate; a missing family/case is not a zero median."
+    },
+    {
+      "id": "selected_profiles",
+      "csv": "tables/selected_profiles.csv",
+      "markdown": "tables/selected_profiles.md",
+      "caption": "Closest ascending/descending Chebyshev candidates and best verified LLM per case, selected deterministically."
+    },
+    {
+      "id": "reasoning_examples",
+      "csv": "tables/reasoning_examples.csv",
+      "markdown": "tables/reasoning_examples.md",
+      "caption": "Selected qualitative annotations, not exhaustive error detection."
+    },
+    {
+      "id": "benchmark_coverage",
+      "csv": "tables/benchmark_coverage.csv",
+      "markdown": "tables/benchmark_coverage.md",
+      "caption": "Exact token total is unknown if any request has unknown usage."
+    }
+  ],
+  "limitations": [
+    "Descriptive pilot, not statistical evidence of superiority.",
+    "Complete runs use the configured logical budget; full_verified_budget is stricter.",
+    "Unknown token usage is a lower bound, not an exact total.",
+    "Shape labels are numerical heuristics; selected human-reviewed excerpts are not exhaustive error detection.",
+    "Numerical baselines have different computational budgets; no equal-cost claim.",
+    "No tool-equipped general-purpose LLM agent was evaluated."
+  ],
+  "versions": {
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6"
+  },
+  "output_sha256": {
+    "figures/01_final_quality.png": "5747c86d8a14d0e50a55935b78f5fc5b035a1ec6b5cfb487268a6d914d34d75b",
+    "figures/01_final_quality.svg": "0810aee680f9f12cd6c4294fb6aedcfc090a10bbdf8b9377bff5a8dfb1a5f1b5",
+    "figures/02_best_so_far.png": "9f8afba8f0d62b6a448ddb1bde6589155fbd79db14b32e55a3939310cd33f743",
+    "figures/02_best_so_far.svg": "263e6f49c6512386526adcc3082c257e68a6b7e71f876f58ec4200cb490512c9",
+    "figures/03_prefix_profiles.png": "6423c44a049076f00329fb3a0b65ddb92e20e98e529c93bdf110cb880551762f",
+    "figures/03_prefix_profiles.svg": "bbaac88e0369993f53fd57bda902020b23351511d79b8f555cd6e6165780e739",
+    "figures/04_schedule_families.png": "84cef774b404053b3c3aae93cb05b3fcbe9f391aeb700afaf328b8e6cffd210c",
+    "figures/04_schedule_families.svg": "25f96a27cb79626c371c78bd8c76ee580302a3ab15ec5eb0cd35a29970af4e79",
+    "figures/05_feedback.png": "a314bfd2e1fd7d841f4cd185d20b02c77a8790ce5fd087e0b075aba2d2ab66bd",
+    "figures/05_feedback.svg": "96eec8d7f04083d1f7aec3407d50ffd285299584790e59ddf01d5859edbd285f",
+    "figures/06_token_cost.png": "0785631af575b17775970cedeecfa05540dbbebca9160f203cbd691ea6400773",
+    "figures/06_token_cost.svg": "a75f65bf3910f036d6bb896f636387e4c2fe346d3f9e35563088a7eb0eabce58",
+    "figures/07_runtime.png": "77d6ce14e8128bb3e2e195f84c7d779e0df49be0212ebdb45db858670f83c1e9",
+    "figures/07_runtime.svg": "1e37cdcaeae064e284fc47fbbe445e0b7b555cdd2c9c01a5be5ef8105667de43",
+    "figures/08_trees_case_1.png": "49fa0ca1f32ae25f98338547844af46f1798f9a5f8ecd3e71d368e8aabd039cc",
+    "figures/08_trees_case_1.svg": "19301a81565afb120083a771c5864aa101fd424ab143c0447cb80221c4aae832",
+    "figures/08_trees_case_2.png": "d0ea6f4ebf783c61e49402eebd47f69bf72202a225a311367f7c2734267fe8dd",
+    "figures/08_trees_case_2.svg": "98299591deecf06f5b5571f5e04790cb6e41e4e27161e265662f3bab3e1e4cc1",
+    "tables/benchmark_coverage.csv": "85ec920b8547964c428ef66fdebe051790b909019157173a20d90bc1353e634e",
+    "tables/benchmark_coverage.md": "ecef3ae3930093355e71e1f5694c04a81c5f47d0ae7688dc125e6dd64aed6711",
+    "tables/feedback.csv": "ebf67b7dd121188334964516659e3d8ee1fb6ef84450b17a15a394e4001048ba",
+    "tables/feedback.md": "9a959abc31000b077bee9e7cb9c4c28b294da0aae092238c99214cb02eb7da58",
+    "tables/individual_runs.csv": "0798a4044f7917a7c6380df906e97303a43e7d116d658435c79d95f7b6feb43d",
+    "tables/individual_runs.md": "505cc3f54f3887148cdaf36b2e2fdd74e62d7abea948e21fa8a934fe04bece45",
+    "tables/numerical_comparison.csv": "7a19d3bf10731859f6840dd052ebf73a11f0c84517efa219a2d6caf6606e1b6b",
+    "tables/numerical_comparison.md": "0e9be02e287645ce792ca43ec2cd02240b88e32ab59d535c0c7675835c8bd87e",
+    "tables/reasoning_examples.csv": "ff28bd19a29c86d56cfb56c7f6f81a08d5b39c3baa2b865290249b3d79589193",
+    "tables/reasoning_examples.md": "e9335681e7ec3a9a07af9e528f282202132e739bb51e5228924183d745417cb7",
+    "tables/schedule_families.csv": "2f196531814327398ed38add1892514ef36e7db5b761636051b2aa9a0382f1d6",
+    "tables/schedule_families.md": "0b41bc1d8b6605bf023cb6ffdcb07b30854c5a62be0a96cbb79341704e87e688",
+    "tables/selected_profiles.csv": "b9284c5b74cc5165d4b99fa820eec697268c04ba382f467e620adeb9e13b0005",
+    "tables/selected_profiles.md": "4e95302bb10059e414dae423a2d19c91bb782d90afafb9eebd0e71da7452d125",
+    "tables/strategy_all_cohorts.csv": "42fed3d97d94ec53321dc654d31f6419530f35e3883e9a640a081a2c007ad1b0",
+    "tables/strategy_all_cohorts.md": "70876437d72a911c030092875c44e53d39f07829412e22f6253410266fb6a9bc",
+    "tables/strategy_comparison.csv": "b983f3d4b7686bb2b12e4dd1aa162db48964aa9d0f281c0ad0794ca13790ea96",
+    "tables/strategy_comparison.md": "c9cfca226a333ea5683cf628af2155c7c38d5d799e9e568a26384831f6ba0433"
+  }
+}
