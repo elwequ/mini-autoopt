@@ -1,0 +1,92 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniAutoOPT — исследовательский отчёт</title><style>body{margin:0;background:#f3f5f7;color:#172638;font:16px/1.65 system-ui,sans-serif}main{max-width:1000px;margin:32px auto;background:white;padding:48px;box-shadow:0 2px 12px #0001}h1{font-size:2rem;line-height:1.2;color:#12304c}h2{border-top:1px solid #d5dee7;padding-top:22px;margin-top:38px;color:#12304c}h3{color:#254c6f}p{margin:12px 0}.equation{background:#f4f7fa;padding:14px;text-align:center;font-family:Georgia,serif;font-size:1.1rem;overflow:auto}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;margin:16px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #dce3ea}th{background:#e8eff5}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-size:.85rem;color:#526174}a{color:#165b91;overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:20px}}@media print{body{background:white}main{margin:0;padding:0;box-shadow:none}figure,table{break-inside:avoid}h2,h3{break-after:avoid}}</style></head><body><main><h1>MiniAutoOPT: исследовательский пайплайн для anytime-оптимизации</h1>
+<p>Математический практикум · Исследовательский отчёт · Пилотное экспериментальное исследование</p>
+<h2>Аннотация</h2>
+<p>Рассматривается автоматизация поиска последовательностей шагов градиентного спуска на сильно выпуклых квадратичных функциях. Сравниваются четыре режима генерации гипотез с единым независимым численным критерием качества и классические численные методы. Начато 16 из 16 запланированных запусков; 15 завершены, 63 из 64 попыток проверены. Из 47 сравнимых проверенных гипотез 14 содержательно улучшили предыдущий best-so-far. Результаты описательные: исследование не доказывает превосходства одной стратегии.</p>
+<h2>1. Мотивация и связанные работы</h2>
+<p>AutoOPT объединяет численный дизайн, поиск аналитических формул, формальную проверку и интерпретацию человеком. Dream-RSI отделяет политику исследования от базового агента и улучшает её с помощью replay по сохранённым деревьям. MiniAutoOPT — ограниченный прототип, вдохновлённый этими подходами: структурированная генерация, вычислительная проверка, память, управление поиском и сборка отчёта. Здесь нет BnB-PEP, Lean-сертификации, обучения политики через replay или претензии на воспроизведение этих работ.</p>
+<h2>2. Математическая постановка</h2>
+<p>Пусть A — вещественная симметричная положительно определённая матрица со спектром в [μ,L], 0 &lt; μ &lt; L, а начальная ошибка ненулевая. Шаги hⱼ положительны и определены заранее.</p>
+<div class="equation">f(x) = ½ xᵀAx − bᵀx;   eₖ₊₁ = (I − hₖA)eₖ</div>
+<div class="equation">Rₖ = max over λ ∈ [μ,L] |∏ⱼ₌₀ᵏ⁻¹ (1 − hⱼλ)|</div>
+<p>Формула точна: ортогональная диагонализация даёт операторную норму полинома от A, а максимум достигается на скалярной квадратичной задаче. Оптимальный постоянный шаг равен 2/(L+μ). Для фиксированного горизонта классическое minimax-решение даёт многочлен Чебышёва.</p>
+<div class="equation">Rₖ* = 1 / cosh(k arcosh((L+μ)/(L−μ)))</div>
+<div class="equation">J(h) = max₁≤ₖ≤ₙ Rₖ/Rₖ* → min over h ∈ [1/L,1/μ]ᴺ</div>
+<p>Ограничение на шаги не меняет оптимального значения: проекция каждого положительного шага на этот интервал не увеличивает ни один множитель по модулю. Конечный полином инвариантен относительно перестановок, но его префиксы — нет. При N ≥ 2 имеем J &gt; 1: оптимальный первый шаг даёт корень в середине спектрального интервала, тогда как единственный оптимальный полином степени 2 такого корня не имеет. Компактность допустимой области и непрерывность J обеспечивают достижение минимума, строго большего единицы. Общая формула этого минимума не установлена.</p>
+<h2>3. Архитектура и протокол</h2>
+<p>LLM предлагает структурированную последовательность; evaluator оценивает префиксы на сетке; verifier независимо ищет экстремумы полиномов; журнал хранит результаты, ошибки, затраты и родительские связи. Стратегия выбирает контекст следующей попытки. Все четыре режима оцениваются одним verifier.</p>
+<div class="table-wrap"><table><thead><tr><th>Режим</th><th>Использование истории</th></tr></thead><tbody><tr><td>Independent</td><td>Независимые запросы без feedback</td></tr><tr><td>Latest feedback</td><td>Последняя гипотеза и сеточная оценка</td></tr><tr><td>Sequential</td><td>Лучшая проверенная гипотеза и обратная связь</td></tr><tr><td>Branching</td><td>Новые корни, развитие лучшей и альтернативных гипотез</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody><tr><td>Модель</td><td>openai/gpt-oss-120b</td></tr><tr><td>Логических попыток за запуск</td><td>4</td></tr><tr><td>Сетка evaluator</td><td>10001</td></tr><tr><td>Seed порядка запусков / численного поиска</td><td>42</td></tr><tr><td>Повторов по плану</td><td>2</td></tr><tr><td>Случайных перестановок (параметр)</td><td>300</td></tr><tr><td>Powell maxfev (параметр)</td><td>1500</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Постановка</th><th>μ</th><th>L</th><th>κ</th><th>N</th></tr></thead><tbody><tr><td>1</td><td>1.0</td><td>10.0</td><td>10</td><td>5</td></tr><tr><td>2</td><td>1.0</td><td>10.0</td><td>10</td><td>10</td></tr></tbody></table></div>
+<p>Сравнение объединяет несколько архитектурных отличий одновременно; вклад одного механизма не изолирован. Основные статистики качества используют завершённые запуски; кандидатный анализ использует все проверенные гипотезы, включая неполные запуски.</p>
+<h2>4. Аналитическая и численная проверка</h2>
+<div class="table-wrap"><table><thead><tr><th>Проверка</th><th>Успешно / всего</th></tr></thead><tbody><tr><td>Символьные тождества</td><td>16/16</td></tr><tr><td>Формулы Чебышёва</td><td>18/18</td></tr><tr><td>Высокоточная перепроверка</td><td>73/73</td></tr></tbody></table></div>
+<p>Максимальное относительное расхождение при высокоточной перепроверке: 1.621e-14. Для μ=1, L=10, N=5 перебраны все 120 перестановок фиксированного набора шагов Чебышёва. Лучшее J = 2.06203; шаги: 0.181818, 0.102252, 0.819507, 0.122774, 0.350267. Это конечный перебор с численной оценкой, а не глобальная оптимизация непрерывной задачи.</p>
+<p>SymPy проверяет выбранные тождества, а mpmath обеспечивает отдельное высокоточное вычисление максимумов. Это не формальная проверка произвольного доказательства и не интервальный сертификат.</p>
+<p><a href="analytical_notes.md">Подробные аналитические доказательства (исходные заметки)</a></p>
+<h2>5. Экспериментальные результаты</h2>
+<p>Проверенные попытки: 63; ошибки выполнения: 1; отклонённые: 0. Полный проверенный бюджет: 15 запусков. Незавершённые запуски не входят в основную таблицу медиан.</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Стратегия</th><th>Завершено / план</th><th>Лучший J</th><th>Медиана J</th><th>Худший J</th></tr></thead><tbody><tr><td>1</td><td>Branching</td><td>1/2</td><td>2.88889</td><td>2.88889</td><td>2.88889</td></tr><tr><td>1</td><td>Independent</td><td>2/2</td><td>2.88887</td><td>15.9904</td><td>29.0919</td></tr><tr><td>1</td><td>Latest feedback</td><td>2/2</td><td>2.88917</td><td>3.87068</td><td>4.8522</td></tr><tr><td>1</td><td>Sequential</td><td>2/2</td><td>2.88867</td><td>2.88882</td><td>2.88897</td></tr><tr><td>2</td><td>Branching</td><td>2/2</td><td>15.6256</td><td>2564.74</td><td>5113.86</td></tr><tr><td>2</td><td>Independent</td><td>2/2</td><td>15.6153</td><td>15.622</td><td>15.6287</td></tr><tr><td>2</td><td>Latest feedback</td><td>2/2</td><td>15.6244</td><td>15.6252</td><td>15.6259</td></tr><tr><td>2</td><td>Sequential</td><td>2/2</td><td>15.6229</td><td>15.624</td><td>15.6251</td></tr></tbody></table></div>
+<p>Постановка 1: минимальная медиана среди завершённых запусков — Sequential (2.88882, n=2); максимальная — Independent (15.9904, n=2). Это описание наблюдаемой выборки, а не ранжирование генеральных совокупностей.</p>
+<p>Постановка 2: минимальная медиана среди завершённых запусков — Independent (15.622, n=2); максимальная — Branching (2564.74, n=2). Это описание наблюдаемой выборки, а не ранжирование генеральных совокупностей.</p>
+<figure><img src="figures/01_final_quality.png" alt="01_final_quality"><figcaption>All individual run outcomes; horizontal markers are complete-run medians; fractions give complete runs with a score / all started runs. Dashed baselines have different computational budgets.</figcaption></figure>
+<h3>5.1. Сравнение с численными методами</h3>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Лучший LLM J</th><th>ID</th><th>Лучший численный метод</th><th>J</th><th>LLM / численный</th></tr></thead><tbody><tr><td>1</td><td>2.88867</td><td>job_006:4</td><td>SciPy (Powell)</td><td>1.50284</td><td>1.92214</td></tr><tr><td>2</td><td>15.6153</td><td>job_012:3</td><td>SciPy (Powell)</td><td>3.48038</td><td>4.48667</td></tr></tbody></table></div>
+<p>Постановка 1: лучший численный кандидат имеет J в 1.92214 раза меньше лучшего LLM-кандидата.</p>
+<p>Постановка 2: лучший численный кандидат имеет J в 4.48667 раза меньше лучшего LLM-кандидата.</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Метод</th><th>J</th><th>Rₙ</th><th>Оценок цели при поиске</th></tr></thead><tbody><tr><td>1</td><td>Constant</td><td>4.8522</td><td>0.366648</td><td>0</td></tr><tr><td>1</td><td>Chebyshev sorted</td><td>2.88933</td><td>0.0755633</td><td>0</td></tr><tr><td>1</td><td>Chebyshev random</td><td>2.06203</td><td>0.0755633</td><td>301</td></tr><tr><td>1</td><td>Chebyshev greedy</td><td>2.88933</td><td>0.0755633</td><td>15</td></tr><tr><td>1</td><td>SciPy (Powell)</td><td>1.50284</td><td>0.113559</td><td>2100</td></tr><tr><td>2</td><td>Constant</td><td>46.9532</td><td>0.134431</td><td>0</td></tr><tr><td>2</td><td>Chebyshev sorted</td><td>15.6233</td><td>0.00286308</td><td>0</td></tr><tr><td>2</td><td>Chebyshev random</td><td>3.9759</td><td>0.00286308</td><td>301</td></tr><tr><td>2</td><td>Chebyshev greedy</td><td>9.89628</td><td>0.00286308</td><td>55</td></tr><tr><td>2</td><td>SciPy (Powell)</td><td>3.48038</td><td>0.00993243</td><td>4900</td></tr></tbody></table></div>
+<p>Это сравнение качества найденных решений, а не равных вычислительных затрат. Ни одна численная эвристика не объявляется глобально оптимальной для anytime-задачи.</p>
+<figure><img src="figures/03_prefix_profiles.png" alt="03_prefix_profiles"><figcaption>Verified normalized prefix errors. Exemplars are selected by distance to Chebyshev or lowest J, not by visual appeal; IDs in legend and selected_profiles.csv.</figcaption></figure>
+<h3>5.2. Динамика и обратная связь</h3>
+<p>Содержательным улучшением считается снижение цели более чем на 0.1%. Улучшение родителя: 17/31 (54.8%); улучшение предыдущего глобального best-so-far: 14/47 (29.8%). Запусков с улучшением относительно проверенной попытки №1: 10. Независимый поиск также может улучшать best-so-far без обратной связи.</p>
+<p>Наибольший наблюдаемый выигрыш от проверенной попытки №1 до лучшей гипотезы: job_011 (Sequential), J от 5129.84 до 15.6229, коэффициент 328.355; лучший ID попытки 3. Это пример, а не оценка среднего эффекта.</p>
+<figure><img src="figures/02_best_so_far.png" alt="02_best_so_far"><figcaption>Separate best-so-far trajectories for each run. Red crosses mark unsuccessful attempts at the retained incumbent, not new objective values.</figcaption></figure>
+<figure><img src="figures/05_feedback.png" alt="05_feedback"><figcaption>Improvement fractions for all started runs; denominator counts comparable verified attempts. Independent search has no parent.</figcaption></figure>
+<h3>5.3. Семейства шагов и анализ рассуждений</h3>
+<div class="table-wrap"><table><thead><tr><th>Семейство</th><th>Число гипотез</th></tr></thead><tbody><tr><td>Other</td><td>29</td></tr><tr><td>Chebyshev ascending</td><td>17</td></tr><tr><td>Other Chebyshev order</td><td>1</td></tr><tr><td>Chebyshev descending</td><td>10</td></tr><tr><td>Optimal constant</td><td>6</td></tr></tbody></table></div>
+<p>Классификация основана на коэффициентах, а не на названиях LLM; порог относительного расстояния 0.5%. Почти оптимальная конечная ошибка (Rₙ/Rₙ* ≤ 1.05) у 20 гипотез; из них 5 имеют J более чем вдвое выше отсортированных шагов Чебышёва. Усиление ошибки хотя бы на одном префиксе Rₖ&gt;1: 34; на последнем префиксе: 17.</p>
+<p>Уровня отсортированных шагов Чебышёва или лучше (допуск 1%) достигли 17 гипотез; из них 17 близки к возрастающей последовательности Чебышёва. Это численная классификация, не утверждение о точном совпадении.</p>
+<figure><img src="figures/04_schedule_families.png" alt="04_schedule_families"><figcaption>Counts and within-family medians, separated by case; empty families have no median. Shape labels are heuristic.</figcaption></figure>
+<p>Сохранено 23 выбранных экспертных аннотаций к 21 гипотезам. Они не являются исчерпывающей разметкой ошибок.</p>
+<p>clear_error · job_001:1 · J=828.185. Цитата: «larger steps early reduce the high‑frequency error components». Комментарий: При h=0.9 и λ=10 множитель равен −8. Большой шаг здесь усиливает, а не подавляет высокочастотную компоненту; R_1=8.</p>
+<p>unsupported_claim · job_004:4 · J=53.5707. Цитата: «keeping R_k close to the optimal bound for every k». Комментарий: Конечный полином почти оптимален, но J≈53.57. Близость для всех горизонтов не следует из оптимальности последнего.</p>
+<p>correct_observation · job_001:2 · J=2.88897. Цитата: «By ordering the steps from smallest to largest». Комментарий: J уменьшился с 828.18 до 2.889. Это подтверждает полезность порядка в данном случае, но не глобальную оптимальность.</p>
+<h3>5.4. Вычислительные затраты и структура поиска</h3>
+<p>Физических запросов с известным учётом: 115; токены: не менее 150274 (точный итог неизвестен). Записей с неизвестным точным расходом токенов: 42. Время ожидания rate limits учитывается отдельно от остального времени API-клиента; это не полное wall-clock время эксперимента.</p>
+<figure><img src="figures/06_token_cost.png" alt="06_token_cost"><figcaption>Arrows indicate token lower bounds, not exact totals; circles complete, X incomplete. Token budgets were not equalized.</figcaption></figure>
+<figure><img src="figures/07_runtime.png" alt="07_runtime"><figcaption>API-client runtime decomposed into rate-limit waits and remaining time, not end-to-end wall time.</figcaption></figure>
+<figure><img src="figures/08_trees_case_1.png" alt="08_trees_case_1"><figcaption>Actual parent_id edges for every run. Nodes are chronological; each root has no incoming edge; failed attempts have no J.</figcaption></figure>
+<figure><img src="figures/08_trees_case_2.png" alt="08_trees_case_2"><figcaption>Actual parent_id edges for every run. Nodes are chronological; each root has no incoming edge; failed attempts have no J.</figcaption></figure>
+<h2>6. Обсуждение и ограничения</h2>
+<p>Пилот показывает, что программная проверка позволяет обнаруживать плохие численные решения, сохранять лучший результат и анализировать траектории поиска. Само улучшение относительно родителя не гарантирует улучшения глобального результата. Различия между стратегиями требуют повторных запусков с контролем бюджета. Численная проверка не подтверждает истинность всех текстовых рассуждений.</p>
+<p>Descriptive pilot, not statistical evidence of superiority.</p>
+<p>Complete runs use the configured logical budget; full_verified_budget is stricter.</p>
+<p>Unknown token usage is a lower bound, not an exact total.</p>
+<p>Shape labels are numerical heuristics; selected human-reviewed excerpts are not exhaustive error detection.</p>
+<p>Numerical baselines have different computational budgets; no equal-cost claim.</p>
+<p>No tool-equipped general-purpose LLM agent was evaluated.</p>
+<h2>7. Заключение и дальнейшая работа</h2>
+<p>Реализован воспроизводимый прототип автоматизации узкой задачи оптимизации: генерация гипотез, вычислительный эксперимент, независимая проверка, память, выбор направления и отчёт. Полученные данные позволяют оценивать полезность поиска и выявлять характерные ошибки LLM, но не устанавливают превосходство ветвящегося подхода и не демонстрируют открытие нового глобально оптимального метода. Следующие шаги: больше повторов и задач, полноценный tool-equipped baseline, выравнивание вычислительных бюджетов, формальная проверка доказательств и изучение replay.</p>
+<h2>Источники</h2>
+<p><a href="https://arxiv.org/abs/2608.07407v1">Kim, Ryu, Das Gupta (2026). A Domain-Specific Harness for End-to-End Automation of Optimization Research. arXiv:2608.07407v1.</a></p>
+<p><a href="https://arxiv.org/abs/2609.14858v2">Zheng et al. (2026). Dream-RSI: Recursive Self-Improvement through Evolving Worlds. arXiv:2609.14858v2.</a></p>
+<h2>Приложение. Исходные материалы</h2>
+<p><a href="tables/strategy_comparison.csv">strategy_comparison — CSV</a></p>
+<p>Complete runs only. Descriptive statistics, not evidence of superiority.</p>
+<p><a href="tables/strategy_all_cohorts.csv">strategy_all_cohorts — CSV</a></p>
+<p>All started, complete and full-verified-budget cohorts. Missing tokens are unknown.</p>
+<p><a href="tables/individual_runs.csv">individual_runs — CSV</a></p>
+<p>Known token subtotal is a lower bound when total_tokens is missing.</p>
+<p><a href="tables/numerical_comparison.csv">numerical_comparison — CSV</a></p>
+<p>Numerical baselines use different computational budgets; no equal-cost claim.</p>
+<p><a href="tables/feedback.csv">feedback — CSV</a></p>
+<p>All started runs. Counts refer to comparable verified attempts; denominator zero means not applicable.</p>
+<p><a href="tables/schedule_families.csv">schedule_families — CSV</a></p>
+<p>Shape classification is approximate; a missing family/case is not a zero median.</p>
+<p><a href="tables/selected_profiles.csv">selected_profiles — CSV</a></p>
+<p>Closest ascending/descending Chebyshev candidates and best verified LLM per case, selected deterministically.</p>
+<p><a href="tables/reasoning_examples.csv">reasoning_examples — CSV</a></p>
+<p>Selected qualitative annotations, not exhaustive error detection.</p>
+<p><a href="tables/benchmark_coverage.csv">benchmark_coverage — CSV</a></p>
+<p>Exact token total is unknown if any request has unknown usage.</p>
+<p><a href="report_data.json">Машиночитаемые факты и параметры</a></p>
+<p><a href="manifest.json">Контрольные суммы и происхождение материалов</a></p></main></body></html>

@@ -1,0 +1,7 @@
+case_id,role,candidate_id,J,selection_metric,selection_value
+1,ascending,job_005:1,2.889027452104295,distance_cheb_ascending,0.000157526808783226
+1,descending,job_008:1,53.5695536776724,distance_cheb_descending,0.0005709864538399056
+1,best LLM,job_006:4,2.8886670982953326,J,2.8886670982953326
+2,ascending,job_013:1,15.625037639876567,distance_cheb_ascending,0.0002946763653772777
+2,descending,job_011:1,5129.838100680697,distance_cheb_descending,0.000454967666735584
+2,best LLM,job_012:3,15.61528689702503,J,15.61528689702503
