@@ -1,0 +1,48 @@
+{
+  "planned_runs": 16,
+  "started_runs": 16,
+  "complete_runs": 15,
+  "full_verified_budget_runs": 15,
+  "planned_attempts": 64,
+  "attempts": 64,
+  "verified": 63,
+  "failed": 1,
+  "rejected": 0,
+  "known_total_tokens": 150274,
+  "total_tokens": null,
+  "known_api_attempts": 115,
+  "unknown_token_records": 42,
+  "max_audit_relative_difference": 1.6207678131856e-14,
+  "annotated_candidates": 21,
+  "annotation_count": 23,
+  "near_terminal_optimum": 20,
+  "near_terminal_but_J_gt_twice_sorted": 5,
+  "prefix_amplification": 34,
+  "terminal_amplification": 17,
+  "family_counts": {
+    "other": 29,
+    "near_chebyshev_ascending": 17,
+    "near_chebyshev_permutation": 1,
+    "near_chebyshev_descending": 10,
+    "near_optimal_constant": 6
+  },
+  "parent_comparisons": 31,
+  "parent_improved": 17,
+  "incumbent_comparisons": 47,
+  "incumbent_improved": 14,
+  "runs_improved": 10,
+  "thresholds": {
+    "relative_improvement": 0.001,
+    "shape_relative_distance": 0.005,
+    "terminal_relative_gap": 0.05,
+    "sorted_relative_band": 0.01
+  },
+  "limitations": [
+    "Descriptive pilot, not statistical evidence of superiority.",
+    "Complete runs use the configured logical budget; full_verified_budget is stricter.",
+    "Unknown token usage is a lower bound, not an exact total.",
+    "Shape labels are numerical heuristics; selected human-reviewed excerpts are not exhaustive error detection.",
+    "Numerical baselines have different computational budgets; no equal-cost claim.",
+    "No tool-equipped general-purpose LLM agent was evaluated."
+  ]
+}
