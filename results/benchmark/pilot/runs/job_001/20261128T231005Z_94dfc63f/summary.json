@@ -1,0 +1,62 @@
+{
+  "strategy": "sequential_best_so_far",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 5,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 2,
+  "stop_reason": "attempt_budget_reached",
+  "attempts": 2,
+  "status_counts": {
+    "verified": 2,
+    "rejected": 0,
+    "failed": 0
+  },
+  "best_attempt_id": 1,
+  "best_objective": 2.8898426223543354,
+  "best_steps": [
+    0.10225,
+    0.12271,
+    0.181818,
+    0.3502,
+    0.8196
+  ],
+  "best_final_error": 0.07576954502902068,
+  "best_anytime_score": 2.8898426223543354,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 2.8898426223543354,
+      "best_so_far": 2.8898426223543354
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 53.56850406972646,
+      "best_so_far": 2.8898426223543354
+    }
+  ],
+  "rate_limit_wait_seconds": 0.0,
+  "api_runtime_seconds": 4.641617083980236,
+  "api_attempts": 2,
+  "known_api_attempts": 2,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": 1792,
+  "known_prompt_tokens": 1792,
+  "records_with_unknown_prompt_tokens": 0,
+  "completion_tokens": 1731,
+  "known_completion_tokens": 1731,
+  "records_with_unknown_completion_tokens": 0,
+  "total_tokens": 3523,
+  "known_total_tokens": 3523,
+  "records_with_unknown_total_tokens": 0,
+  "run_id": "20261128T231005Z_94dfc63f",
+  "max_http_calls": 6,
+  "model": "openai/gpt-oss-120b"
+}

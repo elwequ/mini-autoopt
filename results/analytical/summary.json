@@ -1,0 +1,27 @@
+{
+  "benchmark": "results/benchmark/main",
+  "symbolic_checks": 16,
+  "symbolic_passed": 16,
+  "chebyshev_checks": 18,
+  "chebyshev_passed": 18,
+  "benchmark_candidates": 73,
+  "benchmark_passed": 73,
+  "max_benchmark_relative_difference": 1.6207678131856e-14,
+  "counterexample_passed": true,
+  "permutation_search": {
+    "mu": 1,
+    "L": 10,
+    "N": 5,
+    "permutations": 120,
+    "J": 2.0620294801324937,
+    "steps": [
+      0.18181818181818182,
+      0.10225205735635347,
+      0.8195071034608996,
+      0.12277420140588377,
+      0.3502668235850581
+    ],
+    "reference_J": 2.0620294801324923
+  },
+  "limitations": "Symbolic identities are not general proof automation; numerical maxima are not interval-certified."
+}

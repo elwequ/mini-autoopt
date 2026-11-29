@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-11-28T23:10:05.118825+00:00",
+  "cases": [
+    {
+      "mu": 1.0,
+      "L": 10.0,
+      "N": 5,
+      "objective": "anytime_score"
+    }
+  ],
+  "strategies": [
+    "independent",
+    "latest",
+    "sequential",
+    "branching"
+  ],
+  "repeats": 1,
+  "attempts": 2,
+  "seed": 42,
+  "grid_size": 10001,
+  "random_trials": 300,
+  "powell_maxfev": 1500,
+  "max_completion_tokens": 4096,
+  "max_api_attempts": 3,
+  "max_rate_wait": 60.0,
+  "strategy_parameters": {
+    "initial_roots": 2,
+    "restart_interval": 5,
+    "top_k": 3
+  },
+  "model": "openai/gpt-oss-120b",
+  "code_sha256": {
+    "main.py": "5bc233028d5451b07375d278d451b41d578245d14c956fbf0fd34bf8956c21c2",
+    "prompts/researcher.txt": "f61e93747b78ddc8646803fa89f43217c39ea85618644cdd273f48599f8f8123",
+    "experiments/run_benchmark.py": "323a5964bb27136017c1338a49590d917abc85f3b77ec693300a11e48acfa712",
+    "experiments/run_experiment.py": "8dd754ae01d2548bafafa6b6a97aa15c5b28ed58321b5a91f3d30ff9bbff25d3",
+    "src/baselines.py": "fb9a6cc8562e4bc6627505da3d959d4ed98f7959fe5b686a5976804a47f447ac",
+    "src/evaluator.py": "bd6491755776154343ed0a2b0f16091d95f43205172d4a00a7e5680c60635da5",
+    "src/llm.py": "558e00b9a5f49332eead596f9a03ecf979fc0798d0d182b6f4c09fe579b823ea",
+    "src/memory.py": "b9eeb0a35a84111b808ff3d027af94f568cd307ce4bfd3603bb9898b3adc2c45",
+    "src/optimizer.py": "f0a1ec14b17df970d466980bab9ef87e6f1fb7fb020972e6028bee95e9996dc2",
+    "src/pipeline.py": "37b392406117a95faf49d584cde6bb6199c01d0f457168c553b67a3f4053d998",
+    "src/researcher.py": "9c0cc9b16dbf9e8820826b347f1d00c0f683ea21fddde0c19a07fed638765007",
+    "src/schemas.py": "3f7265d992d4d93f4f34957e768e570c1b3a5dae0f4ffcac3f1e87924441a1f5",
+    "src/strategies.py": "01507f26bc8a4aaa812c022f8c4e3f89f2f47bbcac03b6ff14df1ff2cde0ace1",
+    "src/validation.py": "b8f906421dc28d0abb272eb9fa46d1dee4e5fa3f8d895be45e0bd4f77ff65ac4",
+    "src/verifier.py": "c818c3540bf06c6fedab3e67eb4b7ad5c1e0c62051e6373a2f377ac2811ed651"
+  },
+  "software_versions": {
+    "python": "3.11.7",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pydantic": "2.14.4",
+    "openai": "3.59.0",
+    "python-dotenv": "1.2.4",
+    "matplotlib": "3.11.2"
+  },
+  "plan": [
+    {
+      "job_id": "job_001",
+      "case_id": 1,
+      "repeat": 1,
+      "strategy": "sequential",
+      "problem": {
+        "mu": 1.0,
+        "L": 10.0,
+        "N": 5,
+        "objective": "anytime_score"
+      }
+    },
+    {
+      "job_id": "job_002",
+      "case_id": 1,
+      "repeat": 1,
+      "strategy": "latest",
+      "problem": {
+        "mu": 1.0,
+        "L": 10.0,
+        "N": 5,
+        "objective": "anytime_score"
+      }
+    },
+    {
+      "job_id": "job_003",
+      "case_id": 1,
+      "repeat": 1,
+      "strategy": "branching",
+      "problem": {
+        "mu": 1.0,
+        "L": 10.0,
+        "N": 5,
+        "objective": "anytime_score"
+      }
+    },
+    {
+      "job_id": "job_004",
+      "case_id": 1,
+      "repeat": 1,
+      "strategy": "independent",
+      "problem": {
+        "mu": 1.0,
+        "L": 10.0,
+        "N": 5,
+        "objective": "anytime_score"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "strategy": "sequential_best_so_far",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 5,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 5,
+  "stop_reason": "attempt_budget_reached",
+  "attempts": 5,
+  "status_counts": {
+    "verified": 5,
+    "rejected": 0,
+    "failed": 0
+  },
+  "best_attempt_id": 1,
+  "best_objective": 2.889655327090732,
+  "best_steps": [
+    0.1022,
+    0.1227,
+    0.1818,
+    0.3503,
+    0.8197
+  ],
+  "best_final_error": 0.07590298537695873,
+  "best_anytime_score": 2.889655327090732,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 2.889655327090732,
+      "best_so_far": 2.889655327090732
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 27.357038037265706,
+      "best_so_far": 2.889655327090732
+    },
+    {
+      "attempt_id": 3,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 661.6970651492833,
+      "best_so_far": 2.889655327090732
+    },
+    {
+      "attempt_id": 4,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 51.691774729462004,
+      "best_so_far": 2.889655327090732
+    },
+    {
+      "attempt_id": 5,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 32.39668830970891,
+      "best_so_far": 2.889655327090732
+    }
+  ],
+  "rate_limit_wait_seconds": 0.0,
+  "api_runtime_seconds": 10.60329958400689,
+  "api_attempts": 5,
+  "known_api_attempts": 5,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": 5525,
+  "known_prompt_tokens": 5525,
+  "records_with_unknown_prompt_tokens": 0,
+  "completion_tokens": 4032,
+  "known_completion_tokens": 4032,
+  "records_with_unknown_completion_tokens": 0,
+  "total_tokens": 9557,
+  "known_total_tokens": 9557,
+  "records_with_unknown_total_tokens": 0,
+  "run_id": "20261128T224511Z_60a5b525",
+  "max_http_calls": 15,
+  "model": "openai/gpt-oss-120b"
+}

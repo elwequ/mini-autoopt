@@ -1,0 +1,96 @@
+{
+  "strategy": "branching_explore_exploit",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 5,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 5,
+  "stop_reason": "api_http_429",
+  "attempts": 5,
+  "status_counts": {
+    "verified": 4,
+    "rejected": 0,
+    "failed": 1
+  },
+  "best_attempt_id": 1,
+  "best_objective": 2.8893747968375396,
+  "best_steps": [
+    0.102247,
+    0.122751,
+    0.181818,
+    0.350277,
+    0.819538
+  ],
+  "best_final_error": 0.07565751163160782,
+  "best_anytime_score": 2.8893747968375396,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 2.8893747968375396,
+      "best_so_far": 2.8893747968375396
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 33.79153349916817,
+      "best_so_far": 2.8893747968375396
+    },
+    {
+      "attempt_id": 3,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 329.7341322772273,
+      "best_so_far": 2.8893747968375396
+    },
+    {
+      "attempt_id": 4,
+      "parent_id": 2,
+      "status": "verified",
+      "objective_value": 10.337804413934208,
+      "best_so_far": 2.8893747968375396
+    },
+    {
+      "attempt_id": 5,
+      "parent_id": 1,
+      "status": "failed",
+      "objective_value": null,
+      "best_so_far": 2.8893747968375396
+    }
+  ],
+  "api_attempts": 5,
+  "known_api_attempts": 5,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": null,
+  "known_prompt_tokens": 3720,
+  "records_with_unknown_prompt_tokens": 1,
+  "completion_tokens": null,
+  "known_completion_tokens": 5379,
+  "records_with_unknown_completion_tokens": 1,
+  "total_tokens": null,
+  "known_total_tokens": 9099,
+  "records_with_unknown_total_tokens": 1,
+  "strategy_parameters": {
+    "initial_roots": 2,
+    "restart_interval": 5,
+    "top_k": 3
+  },
+  "root_attempt_ids": [
+    1,
+    2
+  ],
+  "parent_expansions": {
+    "1": 2,
+    "2": 1
+  },
+  "search_mode_counts": {
+    "restart": 2,
+    "exploit": 2,
+    "explore": 1
+  }
+}

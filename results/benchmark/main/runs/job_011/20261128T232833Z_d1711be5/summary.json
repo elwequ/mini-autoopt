@@ -1,0 +1,81 @@
+{
+  "strategy": "sequential_best_so_far",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 10,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 4,
+  "stop_reason": "attempt_budget_reached",
+  "attempts": 4,
+  "status_counts": {
+    "verified": 4,
+    "rejected": 0,
+    "failed": 0
+  },
+  "best_attempt_id": 3,
+  "best_objective": 15.622858385827833,
+  "best_steps": [
+    0.100557,
+    0.105225,
+    0.115188,
+    0.132648,
+    0.161224,
+    0.208542,
+    0.2893,
+    0.431242,
+    0.671006,
+    0.947045
+  ],
+  "best_final_error": 0.0029392799612486505,
+  "best_anytime_score": 15.622858385827833,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 5129.838100680697,
+      "best_so_far": 5129.838100680697
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 46.953179253759885,
+      "best_so_far": 46.953179253759885
+    },
+    {
+      "attempt_id": 3,
+      "parent_id": 2,
+      "status": "verified",
+      "objective_value": 15.622858385827833,
+      "best_so_far": 15.622858385827833
+    },
+    {
+      "attempt_id": 4,
+      "parent_id": 3,
+      "status": "verified",
+      "objective_value": 29.83267832304008,
+      "best_so_far": 15.622858385827833
+    }
+  ],
+  "rate_limit_wait_seconds": 46.02541187393945,
+  "api_runtime_seconds": 63.681515290925745,
+  "api_attempts": 11,
+  "known_api_attempts": 11,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": null,
+  "known_prompt_tokens": 4606,
+  "records_with_unknown_prompt_tokens": 4,
+  "completion_tokens": null,
+  "known_completion_tokens": 6305,
+  "records_with_unknown_completion_tokens": 4,
+  "total_tokens": null,
+  "known_total_tokens": 10911,
+  "records_with_unknown_total_tokens": 4,
+  "run_id": "20261128T232833Z_d1711be5",
+  "max_http_calls": 12,
+  "model": "openai/gpt-oss-120b"
+}

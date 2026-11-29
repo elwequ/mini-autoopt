@@ -1,0 +1,99 @@
+{
+  "strategy": "branching_explore_exploit",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 10,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 4,
+  "stop_reason": "attempt_budget_reached",
+  "attempts": 4,
+  "status_counts": {
+    "verified": 4,
+    "rejected": 0,
+    "failed": 0
+  },
+  "best_attempt_id": 4,
+  "best_objective": 15.625562863975274,
+  "best_steps": [
+    0.100558,
+    0.105226,
+    0.115215,
+    0.13264,
+    0.161161,
+    0.208541,
+    0.289312,
+    0.431164,
+    0.670989,
+    0.947058
+  ],
+  "best_final_error": 0.0029401991309451034,
+  "best_anytime_score": 15.625562863975274,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 287.07263685739656,
+      "best_so_far": 287.07263685739656
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 2308639.5392005816,
+      "best_so_far": 287.07263685739656
+    },
+    {
+      "attempt_id": 3,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 46.953179253759885,
+      "best_so_far": 46.953179253759885
+    },
+    {
+      "attempt_id": 4,
+      "parent_id": 2,
+      "status": "verified",
+      "objective_value": 15.625562863975274,
+      "best_so_far": 15.625562863975274
+    }
+  ],
+  "rate_limit_wait_seconds": 28.0127373750438,
+  "api_runtime_seconds": 42.12311804294586,
+  "api_attempts": 7,
+  "known_api_attempts": 7,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": null,
+  "known_prompt_tokens": 4142,
+  "records_with_unknown_prompt_tokens": 3,
+  "completion_tokens": null,
+  "known_completion_tokens": 5433,
+  "records_with_unknown_completion_tokens": 3,
+  "total_tokens": null,
+  "known_total_tokens": 9575,
+  "records_with_unknown_total_tokens": 3,
+  "strategy_parameters": {
+    "initial_roots": 2,
+    "restart_interval": 5,
+    "top_k": 3
+  },
+  "root_attempt_ids": [
+    1,
+    2
+  ],
+  "parent_expansions": {
+    "1": 1,
+    "2": 1
+  },
+  "search_mode_counts": {
+    "restart": 2,
+    "exploit": 1,
+    "explore": 1
+  },
+  "run_id": "20261128T233353Z_ffcb8068",
+  "max_http_calls": 12,
+  "model": "openai/gpt-oss-120b"
+}

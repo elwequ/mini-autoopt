@@ -1,0 +1,78 @@
+{
+  "strategy": "sequential_best_so_far",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 5,
+    "objective": "anytime_score"
+  },
+  "grid_size": 10001,
+  "max_attempts": 5,
+  "stop_reason": "attempt_budget_reached",
+  "attempts": 5,
+  "status_counts": {
+    "verified": 5,
+    "rejected": 0,
+    "failed": 0
+  },
+  "best_attempt_id": 1,
+  "best_objective": 2.8896708558854263,
+  "best_steps": [
+    0.10225,
+    0.12276,
+    0.18182,
+    0.3502,
+    0.8197
+  ],
+  "best_final_error": 0.07564452374755591,
+  "best_anytime_score": 2.8896708558854263,
+  "trajectory": [
+    {
+      "attempt_id": 1,
+      "parent_id": null,
+      "status": "verified",
+      "objective_value": 2.8896708558854263,
+      "best_so_far": 2.8896708558854263
+    },
+    {
+      "attempt_id": 2,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 169.39444867821643,
+      "best_so_far": 2.8896708558854263
+    },
+    {
+      "attempt_id": 3,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 75.31277188233507,
+      "best_so_far": 2.8896708558854263
+    },
+    {
+      "attempt_id": 4,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 67.02898632373126,
+      "best_so_far": 2.8896708558854263
+    },
+    {
+      "attempt_id": 5,
+      "parent_id": 1,
+      "status": "verified",
+      "objective_value": 20.82617267291187,
+      "best_so_far": 2.8896708558854263
+    }
+  ],
+  "api_attempts": 5,
+  "known_api_attempts": 5,
+  "records_with_unknown_api_attempts": 0,
+  "prompt_tokens": 5185,
+  "known_prompt_tokens": 5185,
+  "records_with_unknown_prompt_tokens": 0,
+  "completion_tokens": 5552,
+  "known_completion_tokens": 5552,
+  "records_with_unknown_completion_tokens": 0,
+  "total_tokens": 10737,
+  "known_total_tokens": 10737,
+  "records_with_unknown_total_tokens": 0
+}

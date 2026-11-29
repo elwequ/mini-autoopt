@@ -1,0 +1,12 @@
+numpy
+scipy
+sympy
+matplotlib
+pandas
+openai
+python-dotenv
+pydantic
+pyyaml
+pytest
+jupyter
+mpmath

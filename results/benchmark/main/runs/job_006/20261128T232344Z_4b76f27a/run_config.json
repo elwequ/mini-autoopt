@@ -1,0 +1,18 @@
+{
+  "run_id": "20261128T232344Z_4b76f27a",
+  "problem": {
+    "mu": 1.0,
+    "L": 10.0,
+    "N": 5,
+    "objective": "anytime_score"
+  },
+  "strategy": "sequential",
+  "strategy_parameters": null,
+  "max_attempts": 4,
+  "grid_size": 10001,
+  "model": "openai/gpt-oss-120b",
+  "max_api_attempts": 3,
+  "max_rate_wait_seconds_per_attempt": 60.0,
+  "max_completion_tokens": 4096,
+  "max_http_calls": 12
+}

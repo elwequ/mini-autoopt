@@ -1,0 +1,82 @@
+[
+  {
+    "name": "error_recurrence_coordinate_1",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "error_recurrence_coordinate_2",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "commutation_entry_1",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "commutation_entry_2",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "commutation_entry_3",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "commutation_entry_4",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "spectral_interval_mapping_left",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "spectral_interval_mapping_right",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "optimal_constant_step_balance",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "constant_step_contraction",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "scale_invariance",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "chebyshev_normalization_at_zero",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "chebyshev_degree_two_factorization",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "degree_two_not_zero_at_degree_one_root",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "two_step_counterexample_final_at_endpoint",
+    "passed": true,
+    "residual": "0"
+  },
+  {
+    "name": "two_step_counterexample_critical_value",
+    "passed": true,
+    "residual": "0"
+  }
+]
