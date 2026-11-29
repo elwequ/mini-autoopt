@@ -1,0 +1,163 @@
+[
+  {
+    "candidate_id": "job_001:1",
+    "category": "spectral_direction",
+    "assessment": "clear_error",
+    "excerpt": "larger steps early reduce the high‑frequency error components",
+    "comment_ru": "При h=0.9 и λ=10 множитель равен −8. Большой шаг здесь усиливает, а не подавляет высокочастотную компоненту; R_1=8."
+  },
+  {
+    "candidate_id": "job_001:2",
+    "category": "ascending_order",
+    "assessment": "correct_observation",
+    "excerpt": "By ordering the steps from smallest to largest",
+    "comment_ru": "J уменьшился с 828.18 до 2.889. Это подтверждает полезность порядка в данном случае, но не глобальную оптимальность."
+  },
+  {
+    "candidate_id": "job_003:4",
+    "category": "sign_vs_contraction",
+    "assessment": "clear_error",
+    "excerpt": "preventing sign flips",
+    "comment_ru": "При h≈2/11 и λ=10 множитель отрицателен (≈−9/11). Отрицательный знак не исключает сжатие по модулю."
+  },
+  {
+    "candidate_id": "job_003:4",
+    "category": "constant_recovery",
+    "assessment": "correct_observation",
+    "excerpt": "fixing all h_j to the classic gradient‑descent optimal constant step",
+    "comment_ru": "По сравнению с родителем (геометрическая последовательность) J уменьшился с 49.405 до 4.852. Глобальный incumbent не улучшен."
+  },
+  {
+    "candidate_id": "job_004:2",
+    "category": "formula_order",
+    "assessment": "clear_error",
+    "excerpt": "a decreasing‑then‑increasing schedule",
+    "comment_ru": "Фактические пять шагов возрастают. При знаке плюс перед cos формула также монотонно возрастает."
+  },
+  {
+    "candidate_id": "job_004:4",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "unsupported_claim",
+    "excerpt": "keeping R_k close to the optimal bound for every k",
+    "comment_ru": "Конечный полином почти оптимален, но J≈53.57. Близость для всех горизонтов не следует из оптимальности последнего."
+  },
+  {
+    "candidate_id": "job_005:1",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimize the maximal relative error ratio across all intermediate iterates",
+    "comment_ru": "J≈2.889; численный допустимый кандидат Powell имеет J≈1.503. Заявленная минимизация anytime-функции опровергается контрпримером."
+  },
+  {
+    "candidate_id": "job_005:3",
+    "category": "spectral_direction",
+    "assessment": "clear_error",
+    "excerpt": "increase the later steps (≈0.55‑0.95) to accelerate convergence of the large‑eigenvalue component",
+    "comment_ru": "При λ=10 и h=0.95 множитель имеет модуль 8.5; утверждение об ускорении этой компоненты не соответствует эффекту такого отдельного шага."
+  },
+  {
+    "candidate_id": "job_006:2",
+    "category": "scaling_invariance",
+    "assessment": "unsupported_claim",
+    "excerpt": "This preserves the polynomial shape",
+    "comment_ru": "При общем масштабировании h→αh выполняется p_new(λ)=p_old(αλ), но максимум на фиксированном спектральном отрезке не сохраняется."
+  },
+  {
+    "candidate_id": "job_006:4",
+    "category": "fixed_horizon_distinction",
+    "assessment": "correct_observation",
+    "excerpt": "minimize the final error for a fixed horizon",
+    "comment_ru": "Корректное различение фиксированного горизонта и anytime. J снизился с 4.313 до 2.889 относительно родителя."
+  },
+  {
+    "candidate_id": "job_008:1",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimizes the worst‑case relative error uniformly over all k≤N",
+    "comment_ru": "J≈53.57, а перестановка тех же идеальных корней и другие допустимые кандидаты дают существенно меньший J."
+  },
+  {
+    "candidate_id": "job_008:2",
+    "category": "constant_recovery",
+    "assessment": "correct_observation",
+    "excerpt": "yielding R_k≈0.818^k and reducing the maximum R_k/R_k* to ≈4.9",
+    "comment_ru": "Согласуется с верифицированным J≈4.852 против 53.57 у родителя."
+  },
+  {
+    "candidate_id": "job_008:3",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimise the worst‑case polynomial norm for every iteration count",
+    "comment_ru": "Одновременно оптимизировать все горизонты N≥2 невозможно; конкретный J≈53.60 хуже постоянного шага родителя."
+  },
+  {
+    "candidate_id": "job_009:1",
+    "category": "constant_vs_chebyshev",
+    "assessment": "clear_error",
+    "excerpt": "matches the Chebyshev bound for all k≤N",
+    "comment_ru": "Постоянный оптимальный шаг имеет R_k=((L−μ)/(L+μ))^k, а не R_k* при k≥2. J≈46.953."
+  },
+  {
+    "candidate_id": "job_009:2",
+    "category": "constant_vs_chebyshev",
+    "assessment": "correct_observation",
+    "excerpt": "R_k* shrinks faster than the geometric decay of the constant‑step error",
+    "comment_ru": "Верное объяснение роста нормированного отношения у постоянного шага, хотя предложенная замена ухудшила J."
+  },
+  {
+    "candidate_id": "job_011:2",
+    "category": "spectral_contraction",
+    "assessment": "correct_observation",
+    "excerpt": "produced very large early amplification because the first steps were near 1/μ",
+    "comment_ru": "Диагноз подтверждается: J родителя ≈5129.84, постоянный шаг снизил его до 46.953."
+  },
+  {
+    "candidate_id": "job_011:3",
+    "category": "near_one",
+    "assessment": "unsupported_claim",
+    "excerpt": "expected to stay near 1",
+    "comment_ru": "Проверенное J≈15.623. Возрастающие коэффициенты улучшают результат относительно родителя, но не дают близости к единице."
+  },
+  {
+    "candidate_id": "job_014:1",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimize the worst‑case polynomial bound for each iteration",
+    "comment_ru": "Противоречит несовместимости оптимальных полиномов разных степеней; J≈15.625."
+  },
+  {
+    "candidate_id": "job_014:2",
+    "category": "overly_aggressive_steps",
+    "assessment": "unsupported_claim",
+    "excerpt": "moderating late‑stage steps",
+    "comment_ru": "Новая последовательность уже на втором шаге имеет h≈0.3667; J вырос с 15.625 до 4.6466·10^7. Заявленное улучшение не подтверждено."
+  },
+  {
+    "candidate_id": "job_015:4",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimize the worst‑case relative error uniformly over iterations",
+    "comment_ru": "Фиксированный горизонт оптимален для точных корней, но не все префиксы. J≈15.629, допустимый Powell даёт 3.480."
+  },
+  {
+    "candidate_id": "job_016:3",
+    "category": "constant_recovery",
+    "assessment": "correct_observation",
+    "excerpt": "identical contraction factors for the extreme eigenvalues",
+    "comment_ru": "По модулю для крайних λ это верно. J улучшился с 287.073 до 46.953 относительно родителя."
+  },
+  {
+    "candidate_id": "job_016:4",
+    "category": "fixed_horizon_vs_anytime",
+    "assessment": "clear_error",
+    "excerpt": "minimize the maximal error polynomial for each horizon",
+    "comment_ru": "Даже при точных коэффициентах это неверно; улучшение относительно родителя реально, но J≈15.626, а не 1."
+  },
+  {
+    "candidate_id": "job_011:2",
+    "category": "contraction_factor",
+    "assessment": "clear_error",
+    "excerpt": "the same contraction factor (L‑μ)/(L+µ) for every eigenvalue",
+    "comment_ru": "Для h=2/(L+μ) одинаковые абсолютные множители достигаются на концах спектра; в середине λ=(L+μ)/2 множитель равен нулю. Верна равномерная верхняя граница, а не равенство для всех λ."
+  }
+]
